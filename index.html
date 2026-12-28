@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kham</title>
+<meta name="claude:search" content="A phishing email checker. Paste an email's original source or open an .eml file and it shows who really sent it, whether SPF, DKIM and DMARC passed, where links go, lookalike domains, risky attachments and what to do next. Looks like an airmail envelope with postage stamps. Also: email header analyzer, malicious URL detector, spoofing check.">
+<meta name="description" content="Paste a suspicious email and see who really sent it, where its links go and what to do next.">
+<meta property="og:title" content="Kham">
+<meta property="og:description" content="Paste a suspicious email and see who really sent it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Mukta:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="top"><h1>Kham <span lang="ne">खाम</span></h1><p>Paste a suspicious email and see who really sent it. It’s checked in your browser and never uploaded.</p></div>
+<div class="desk">
+<section class="in" aria-label="Email to check">
+<label for="raw">Original email</label>
+<textarea id="raw" spellcheck="false" autocomplete="off" aria-describedby="note"></textarea>
+<p id="note" role="status"></p>
+<div class="row"><label class="btn" for="file">Open .eml file<input id="file" type="file" accept=".eml,.txt,message/rfc822"></label><button id="clear" type="button">Clear</button></div>
+<div class="row"><span id="try">Try a made-up one:</span><button type="button" data-sample="phishing">Fake bank alert</button><button type="button" data-sample="lookalike">Lookalike invoice</button><button type="button" data-sample="clean">Library notice</button></div>
+</section>
+<section class="out" aria-label="Result">
+<h2 id="verdict" aria-live="polite"></h2><p id="why"></p>
+<div id="envelope"></div>
+</section>
+</div>
+</header>
+<main>
+<section id="signs"><h2>What it found</h2><ul id="findings"></ul></section>
+<section id="act"><h2>What to do now</h2><p>What have you done with this email so far?</p><div id="did" role="radiogroup" aria-label="What you have done"></div><ol id="steps"></ol><button id="copy" type="button">Copy report</button></section>
+<section id="linkbox"><h2>Where the links go</h2><p>Changed so nobody can click them by accident.</p><ul id="links"></ul></section>
+<section id="routebox"><h2>How it reached you</h2><p>Only the last server is your own. Earlier lines can be faked.</p><ol id="route"></ol></section>
+<section id="help">
+<details><summary>How to get the original email</summary><p><b>Gmail on a computer:</b> open the email, choose the three dots next to Reply, then Show original. Copy everything.</p><p><b>Other apps:</b> look for View source, or save the email as an .eml file and open it here. Forwarding it doesn’t work, because that replaces the headers.</p></details>
+<details><summary>Names to watch for</summary><p>Kham warns you when an email imitates one of these. Add your bank, college or employer, one per line. Check each address on their real site first.</p><label for="watch">Name = domain</label><textarea id="watch" spellcheck="false"></textarea><button id="watchreset" type="button">Restore the original list</button></details>
+<details><summary>What it can’t tell you</summary><p>It reads the message and nothing else. It doesn’t look up domains, visit links or scan attachments, and it relies on the checks your mail server wrote down instead of repeating them. A careful scam can show no warning signs, so confirm anything about money or passwords another way.</p></details>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
